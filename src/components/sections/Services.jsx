@@ -1,58 +1,115 @@
-import { AppWindow, Rocket, Server, Plus } from "lucide-react";
-import { services } from "../../data/personalData";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  AudioLines,
+  Database,
+  Workflow,
+} from "lucide-react";
 import { Reveal, SectionHeader, Accent } from "../ui";
 
-const icons = { AppWindow, Rocket, Server };
-
-const Services = () => (
-  <section id="services" className="relative border-t border-white/8 py-20 sm:py-28 md:py-36">
-    <div className="mx-auto max-w-6xl px-6">
-      <SectionHeader
-        index="02"
-        label="Services"
-        title={
-          <>
-            What I can <Accent>do</Accent> for you
-          </>
-        }
-        aside="End-to-end development — I can take your idea from a blank page to a production-ready product, or join your team where you need it."
-      />
-
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {services.map((s, i) => {
-          const Icon = icons[s.icon] || AppWindow;
-          return (
-            <Reveal key={s.id} delay={i * 0.08} className="h-full">
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-white/8 bg-ink-2 p-8 transition-colors duration-500 hover:border-acid/40">
-                <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-acid/0 blur-3xl transition-colors duration-700 group-hover:bg-acid/15" />
-
-                <div className="relative mb-12 flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl border border-white/10 text-acid transition-all duration-500 group-hover:border-acid group-hover:bg-acid group-hover:text-ink">
-                    <Icon size={22} />
-                  </span>
-                  <span className="font-mono text-xs text-dim">0{i + 1}</span>
-                </div>
-
-                <h3 className="relative mb-3 font-display text-2xl font-semibold tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="relative mb-8 text-sm leading-relaxed text-mute">{s.description}</p>
-
-                <ul className="relative space-y-2.5 border-t border-white/8 pt-6">
-                  {s.points.map((pt) => (
-                    <li key={pt} className="flex items-center gap-3 text-sm text-bone/80">
-                      <Plus size={14} className="shrink-0 text-acid" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          );
-        })}
+const systems = [
+  {
+    title: "Intelligence with a purpose.",
+    label: "AI & AUTOMATION",
+    icon: AudioLines,
+    description:
+      "AI becomes useful when it connects to the business. Voice agents that qualify leads, book meetings, and keep the conversation moving.",
+    nodes: [
+      "Incoming lead",
+      "AI voice agent",
+      "Qualification",
+      "CRM + booking",
+    ],
+    proof: "In practice: Zektifox",
+    url: "https://zektifox.com/",
+  },
+  {
+    title: "The system behind the screen.",
+    label: "BACKEND & DATA",
+    icon: Database,
+    description:
+      "APIs, authentication, and data models designed around real workflows. From payment records to role-based access, the details make the product dependable.",
+    nodes: ["Client request", "Auth + API", "Business logic", "Database"],
+    proof: "In practice: OneRoom",
+    url: "https://oneroom.uz/",
+  },
+  {
+    title: "Less busywork. More flow.",
+    label: "CONNECTED PRODUCTS",
+    icon: Workflow,
+    description:
+      "Bring separate tasks into one coherent product: learning management, customer relationships, notifications, and the interfaces that make them usable.",
+    nodes: ["User action", "Application", "Integration", "Notification"],
+    proof: "In practice: Parvoz Academy",
+    url: "https://parvozonline.uz/",
+  },
+];
+export default function Services() {
+  const [active, setActive] = useState(0);
+  const selected = systems[active];
+  return (
+    <section id="services" className="section-space engineering-section">
+      <div className="shell">
+        <SectionHeader
+          index="02"
+          label="Engineering approach"
+          title={
+            <>
+              Beyond the interface.
+              <br />
+              <Accent>Inside the system.</Accent>
+            </>
+          }
+          aside="The most interesting work happens where product experience, intelligence, and infrastructure meet."
+        />
+        <div className="engineering-layout">
+          <div className="system-options" aria-label="Engineering focus">
+            {systems.map((system, i) => (
+              <button
+                key={system.label}
+                aria-pressed={active === i}
+                onClick={() => setActive(i)}
+                className={active === i ? "selected" : ""}
+              >
+                <span className="eyebrow">
+                  0{i + 1} / {system.label}
+                </span>
+                <span className="system-option-title">
+                  {system.title}
+                  <ArrowUpRight size={20} />
+                </span>
+              </button>
+            ))}
+          </div>
+          <Reveal key={selected.label} className="system-panel">
+            <div className="system-panel-top">
+              <selected.icon size={25} strokeWidth={1} />
+              <span className="eyebrow">SYSTEM MAP / 0{active + 1}</span>
+            </div>
+            <p className="system-description">{selected.description}</p>
+            <ol className="system-flow" aria-label="Illustrative workflow">
+              {selected.nodes.map((node, i) => (
+                <li key={node}>
+                  <span className="flow-number">0{i + 1}</span>
+                  <span>{node}</span>
+                  {i < 3 && <ArrowRight size={15} />}
+                </li>
+              ))}
+            </ol>
+            <p className="diagram-note">ILLUSTRATIVE PRODUCT FLOW</p>
+            <a
+              href={selected.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              {selected.proof}
+              <ArrowUpRight size={16} />
+            </a>
+          </Reveal>
+        </div>
       </div>
-    </div>
-  </section>
-);
-
-export default Services;
+    </section>
+  );
+}

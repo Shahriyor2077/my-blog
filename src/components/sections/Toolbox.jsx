@@ -1,94 +1,36 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { skills } from "../../data/personalData";
-import { Reveal, SectionHeader, Accent } from "../ui";
+import { SectionHeader } from "../ui";
 
-const shortNames = {
+const categoryNames = {
   "Programming Languages": "Languages",
   Frontend: "Frontend",
-  "Backend & Databases": "Backend",
+  "Backend & Databases": "Backend & data",
   "Tools & Others": "Tools",
 };
 
-const list = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.035 } },
-  exit: { opacity: 0, transition: { duration: 0.15 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const Toolbox = () => {
-  const [active, setActive] = useState(1);
-  const categories = skills.technicalSkills;
-  const total = categories.reduce((n, c) => n + c.skills.length, 0);
-
+export default function Toolbox() {
   return (
-    <section id="skills" className="relative border-t border-white/8 py-20 sm:py-28 md:py-36">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="skills" className="section-space stack-section">
+      <div className="shell">
         <SectionHeader
           index="04"
-          label="Toolbox"
-          title={
-            <>
-              The <Accent>stack</Accent> I work with
-            </>
-          }
-          aside={`${total} technologies I use day to day — chosen for speed, reliability and a great developer experience.`}
+          label="Skills"
+          title="Tools I use."
+          aside="A practical stack for building and shipping web applications."
         />
-
-        <Reveal className="mb-10 flex flex-wrap gap-2">
-          {categories.map((c, i) => (
-            <button
-              key={c.category}
-              onClick={() => setActive(i)}
-              className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                active === i ? "text-ink" : "border border-white/10 text-mute hover:text-bone"
-              }`}
-            >
-              {active === i && (
-                <motion.span
-                  layoutId="toolbox-tab"
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-acid"
-                />
-              )}
-              <span className="relative">
-                {shortNames[c.category] || c.category}
-                <span className="ml-2 font-mono text-xs opacity-60">{c.skills.length}</span>
-              </span>
-            </button>
+        <div className="skills-groups">
+          {skills.technicalSkills.map((category) => (
+            <section className="skills-group" key={category.category}>
+              <h3>{categoryNames[category.category] ?? category.category}</h3>
+              <ul>
+                {category.skills.map((skill) => (
+                  <li key={skill.name}>{skill.name}</li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </Reveal>
-
-        <div className="min-h-[220px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              variants={list}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              className="flex flex-wrap gap-3"
-            >
-              {categories[active].skills.map((s) => (
-                <motion.span
-                  key={s.name}
-                  variants={item}
-                  className="cursor-default rounded-2xl border border-white/10 bg-ink-2 px-6 py-4 font-display text-xl font-medium tracking-tight transition-colors hover:border-acid hover:text-acid md:text-2xl"
-                >
-                  {s.name}
-                </motion.span>
-              ))}
-            </motion.div>
-          </AnimatePresence>
         </div>
       </div>
     </section>
   );
-};
-
-export default Toolbox;
+}

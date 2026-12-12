@@ -1,174 +1,47 @@
-# Shahriyor Zaripov - Portfolio
+# Shahriyor Zaripov — engineering portfolio
 
-A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
+A single-page React 19 / Vite portfolio, using the existing Tailwind 4 and Framer Motion stack. No new runtime dependencies were added for the redesign.
 
-## Features
+## Develop
 
-- 🎨 Modern dark theme design
-- 📱 Fully responsive (mobile, tablet, desktop)
-- ⚡ Fast performance with Vite
-- 🎭 Smooth animations with Framer Motion
-- 📧 Contact form with Telegram integration
-- 🔗 Static projects showcase
-- 🎯 SEO optimized with React Helmet
-- 🌙 Dark mode by default
-- 📊 Smooth scroll navigation
+Use Node.js 22.12+ (or compatible Node.js 20.19+).
 
-## Tech Stack
-
-- **Frontend**: React 19, Vite
-- **Styling**: Tailwind CSS 4
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **SEO**: React Helmet Async
-- **Notifications**: Telegram Bot API
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ or pnpm
-- Telegram Bot Token (for contact form)
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/portfolio.git
-cd portfolio
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+npm run preview
 ```
 
-2. Install dependencies:
-```bash
-pnpm install
-```
+## Content and architecture
 
-3. Create `.env` file from `.env.example`:
-```bash
-cp .env.example .env
-```
+- `src/data/personalData.js`: identity, social links, projects, experience, education, technologies, and process.
+- `src/pages/LandingPage.jsx`: existing section composition and page metadata.
+- `src/components/sections/`: hero, case studies, engineering explorer, about/experience, technology explorer, process, and contact.
+- `src/components/NeuralCore.jsx`: Canvas 2D renderer with a shaded, rotating 3D trefoil surface. No WebGL dependency. Rendering is capped at 30fps with capped device pixel ratio, and stops while off-screen, paused, or in a hidden tab.
+- `src/components/ui.jsx`: shared reveal, tilt, magnetic interaction, section heading, and Tashkent clock.
+- `src/index.css`: design tokens and core section layouts.
+- `src/styles/experience.css`: the orange/charcoal motion-led visual direction, sticky project panels, animated ticker, and responsive treatments.
+- `src/components/MotionCursor.jsx`: a mouse-only cursor follower; disabled on small screens and for reduced motion.
+- `public/`: existing WebP screenshots, résumé, social image, favicon, robots, and sitemap.
 
-4. Configure environment variables in `.env`:
+This repository uses JavaScript/JSX; it has no TypeScript compiler or typecheck script. ESLint and the Vite production build are the code checks.
 
-#### Telegram Bot Setup
-- Go to [@BotFather](https://t.me/BotFather) on Telegram
-- Create a new bot and get your `VITE_TELEGRAM_BOT_TOKEN`
-- Get your chat ID from [@userinfobot](https://t.me/userinfobot)
-- Add these to `.env`:
-```
-VITE_TELEGRAM_BOT_TOKEN=your_bot_token
-VITE_TELEGRAM_CHAT_ID=your_chat_id
-```
+## Contact behavior
 
-### Development
+The contact form prepares a `mailto:` draft with the selected topic and entered name, email, and project description. The visitor reviews and sends it in their own mail app. It does not claim that a message has been sent. Direct email, telephone, and Telegram links remain available.
 
-Start the development server:
-```bash
-pnpm run dev
-```
+No environment variables are required. The previous client-side Telegram token integration was removed: `VITE_` variables are public in Vite builds. Any bot token used in a previously deployed client bundle should be rotated before reuse. A future server-side contact endpoint must keep credentials on the server and include validation and abuse protection.
 
-The site will be available at `http://localhost:5173`
+## Accessibility and motion
 
-### Build
+Native anchors preserve section URLs and browser navigation. Mobile navigation uses a native modal dialog for keyboard focus containment and Escape dismissal. The stack tabs support arrow keys, Home, and End. Case studies use native disclosure elements. The page includes a skip link, visible focus styles, image alternatives, and labeled form inputs with native validation.
 
-Build for production:
-```bash
-pnpm run build
-```
-
-Preview production build:
-```bash
-pnpm run preview
-```
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── Navbar.jsx          # Navigation with scroll detection
-│   ├── Footer.jsx          # Footer with contact info
-│   └── LoadingSpinner.jsx  # Loading animation
-├── pages/
-│   └── LandingPage.jsx     # Main landing page (all sections)
-├── data/
-│   └── personalData.js     # Personal info, skills, experience, projects
-├── hooks/
-│   └── useTheme.jsx        # Dark theme provider
-├── App.jsx                 # Main app component
-├── main.jsx                # Entry point
-└── index.css               # Global styles
-```
-
-## Environment Variables
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `VITE_TELEGRAM_BOT_TOKEN` | Telegram bot token | ✅ |
-| `VITE_TELEGRAM_CHAT_ID` | Telegram chat ID | ✅ |
-
-## Customization
-
-### Update Personal Information
-Edit `src/data/personalData.js` to update:
-- Personal info
-- Social links
-- Skills
-- Work experience
-- Education
-- Certificates
-- Awards
-- Projects
-
-### Update Projects
-Edit the `projects` array in `src/data/personalData.js`:
-```javascript
-export const projects = [
-  {
-    id: 1,
-    title: "Project Title",
-    description: "Project description",
-    image: "https://example.com/image.jpg",
-    url: "https://project-demo.com",
-    github: "https://github.com/username/project",
-    technologies: ["React", "Node.js", "MongoDB"],
-  },
-  // Add more projects...
-];
-```
-
-### Update Styles
-- Global styles: `src/index.css`
-- Tailwind config: `tailwind.config.js`
-- Component styles: Use Tailwind classes in JSX
+Reduced-motion preferences disable transforms, reveals, animated backgrounds, and the neural animation. Pointer effects run only for mouse input. The navigation includes a global ambient-motion control that pauses the sculpture, floating project windows, ticker, and decorative CSS animations.
 
 ## Deployment
 
-### Vercel (Recommended)
+Build with `npm run build`, then serve `dist`. The existing Vercel configuration is retained. The canonical domain in `index.html`, `src/data/personalData.js`, `public/robots.txt`, and `public/sitemap.xml` is `https://shahriyorzaripov.uz/`; update all four when changing domains.
 
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy
-
-### Other Platforms
-
-The `vercel.json` file is configured for Vercel. For other platforms:
-
-1. Build: `pnpm run build`
-2. Deploy the `dist` folder
-
-## License
-
-This project is open source and available under the MIT License.
-
-## Contact
-
-- Email: zaripovshahriyor91@gmail.com
-- GitHub: [@Shahriyor2077](https://github.com/Shahriyor2077)
-- LinkedIn: [Shahriyor Zaripov](https://www.linkedin.com/in/shahriyor-zaripov-51b399346)
-- Telegram: [@shahriyorjs](https://t.me/shahriyorjs)
-
----
-
-Made with ❤️ by Shahriyor Zaripov
+Project descriptions and employment history are based on the repository content. No invented client metrics or unavailable project source links were added.

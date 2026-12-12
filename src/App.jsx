@@ -1,44 +1,30 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import { ThemeProvider } from "./hooks/useTheme";
-
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import LoadingSpinner from "./components/LoadingSpinner";
-
 import LandingPage from "./pages/LandingPage";
 
-function App() {
-  const [loading, setLoading] = useState(true);
-
+export default function App() {
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Support deep links like /#portfolio once content is mounted
-  useEffect(() => {
-    if (loading) return;
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-  }, [loading]);
-
-  if (loading) return <LoadingSpinner />;
-
+    if (id)
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
   return (
     <HelmetProvider>
-      <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <div className="min-h-screen bg-ink text-bone">
-          <div className="noise" aria-hidden="true" />
           <Navbar />
-          <main>
+          <main id="main" tabIndex={-1}>
             <LandingPage />
           </main>
           <Footer />
         </div>
-      </ThemeProvider>
+      </MotionConfig>
     </HelmetProvider>
   );
 }
-
-export default App;

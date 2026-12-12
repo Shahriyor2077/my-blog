@@ -1,12 +1,12 @@
 // Personal information and resume data
 export const personalInfo = {
   name: "Shahriyor Zaripov",
-  title: "Fullstack Developer",
+  title: "AI & Full-Stack Engineer",
   location: "Tashkent, Uzbekistan",
   phone: "+998 (91) 012 2077",
   email: "zaripovshahriyor91@gmail.com",
-  avatar: "/avatar.jpg", // You can add your photo later
-  bio: "Passionate fullstack developer with expertise in modern web technologies. I create beautiful, functional, and user-friendly applications with a focus on clean code and exceptional user experience.",
+  avatar: "/sh.jpg",
+  bio: "Full-stack engineer building AI-powered products, connected business platforms, and dependable backend systems. Based in Tashkent, working across interfaces, APIs, and data.",
   resume: "/shahriyor_zaripov_resume.pdf",
 };
 
@@ -199,14 +199,16 @@ export const awards = [
   {
     id: 1,
     title: "Cambridge Grant Winner",
-    description: "Won competitive grant from Cambridge for academic excellence and innovation",
+    description:
+      "Won competitive grant from Cambridge for academic excellence and innovation",
     date: "2025",
     issuer: "Cambridge",
   },
   {
     id: 2,
     title: "Najot Ta'lim Grant Winner",
-    description: "Received grant from Najot Ta'lim for outstanding performance and dedication",
+    description:
+      "Received grant from Najot Ta'lim for outstanding performance and dedication",
     date: "2025",
     issuer: "Najot Ta'lim",
   },
@@ -263,6 +265,7 @@ export const projects = [
     description: "Landing page for Webgrade IT company",
     image: "/webgrade.webp",
     url: "https://www.webgrade.uz/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "Typescript", "Tailwind", "Shadcn"],
   },
   {
@@ -290,6 +293,7 @@ export const projects = [
       "Convenient web service for calculating and managing store debts. Track customer debts and maintain payment records efficiently.",
     image: "/debt.webp",
     url: "https://debt-market.vercel.app/login",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "Shadcn", "Express", "Prisma"],
   },
   {
@@ -299,6 +303,7 @@ export const projects = [
       "Corporate website for Xorazm Beton construction materials company with product catalog and company information.",
     image: "/xorazmbeton.webp",
     url: "https://xorazmbeton.uz/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "TypeScript", "Tailwind"],
   },
   {
@@ -308,6 +313,7 @@ export const projects = [
       "Website for Smart Clinic presenting the clinic's services, specializations, and contact information.",
     image: "/smartclinic.webp",
     url: "https://smartclinic.uz/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "TypeScript", "Tailwind"],
   },
   {
@@ -317,6 +323,7 @@ export const projects = [
       "Landing page that redirects users to a Telegram bot for voting on OpenBudget public initiative projects.",
     image: "/milliyjamoasi.webp",
     url: "https://www.milliyjamoasi.uz/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["Next.js", "TypeScript", "Tailwind"],
   },
   {
@@ -326,6 +333,7 @@ export const projects = [
       "Modern movie catalog application with search, filtering, and detailed information about each film.",
     image: "/movie.webp",
     url: "https://film-uz.vercel.app/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "TypeScript", "AntDesign", "Translator"],
   },
   {
@@ -335,6 +343,7 @@ export const projects = [
       "Full-featured e-commerce store with product catalog, shopping cart, and complete checkout process.",
     image: "/ecomerce.webp",
     url: "https://ecommerce-uz.vercel.app/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["React", "Redux", "TypeScript", "Tailwind"],
   },
   {
@@ -344,6 +353,7 @@ export const projects = [
       "Modern landing page for food delivery service with menu, service features, and call-to-action.",
     image: "/food.webp",
     url: "https://food-uz.vercel.app/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["HTML", "CSS", "JavaScript"],
   },
   {
@@ -362,6 +372,7 @@ export const projects = [
       "Small marketplace built using ready-made API to demonstrate functionality and features.",
     image: "/marketplace.webp",
     url: "https://marketplace-uz.vercel.app/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["HTML", "CSS", "JavaScript"],
   },
   {
@@ -371,6 +382,7 @@ export const projects = [
       "Professional landing page for a Japanese company with service information and contact details.",
     image: "/langdingUravo.webp",
     url: "https://uravo-net.vercel.app/",
+    liveStatus: "unavailable", // Link checked 2026-10-08; keep the project preview.
     technologies: ["HTML", "SCSS", "JavaScript"],
   },
 ];
@@ -382,7 +394,11 @@ export const services = [
     title: "Web Applications",
     description:
       "Dashboards, CRMs, marketplaces and SaaS platforms with clean architecture, role-based access and real-time data.",
-    points: ["React & Next.js", "Admin panels & dashboards", "Auth & role-based access"],
+    points: [
+      "React & Next.js",
+      "Admin panels & dashboards",
+      "Auth & role-based access",
+    ],
     icon: "AppWindow",
   },
   {
@@ -390,7 +406,11 @@ export const services = [
     title: "Landing Pages",
     description:
       "Fast, conversion-focused landing pages that look sharp on every screen and make a strong first impression.",
-    points: ["Pixel-perfect & responsive", "SEO & performance", "Smooth, premium animations"],
+    points: [
+      "Pixel-perfect & responsive",
+      "SEO & performance",
+      "Smooth, premium animations",
+    ],
     icon: "Rocket",
   },
   {
@@ -398,7 +418,11 @@ export const services = [
     title: "Backend & APIs",
     description:
       "Reliable REST and GraphQL APIs with NestJS or Express, solid databases and integrations like Telegram bots.",
-    points: ["NestJS & Express", "PostgreSQL, MongoDB & Prisma", "Telegram bots & integrations"],
+    points: [
+      "NestJS & Express",
+      "PostgreSQL, MongoDB & Prisma",
+      "Telegram bots & integrations",
+    ],
     icon: "Server",
   },
 ];
@@ -433,12 +457,12 @@ export const processSteps = [
 
 // SEO and Meta data
 export const seoData = {
-  title: "ShahriyorZaripov - Fullstack Developer",
+  title: "Shahriyor Zaripov — AI & Full-Stack Engineer",
   description:
-    "Experienced Fullstack Developer specializing in React.js, Next.js, Node.js, and modern web technologies. Creating beautiful, functional, and user-friendly applications.",
+    "Shahriyor Zaripov builds AI-powered products, full-stack applications, and dependable backend systems. Explore selected projects and engineering work from Tashkent, Uzbekistan.",
   keywords:
     "fullstack developer, react developer, next.js developer, web developer, frontend developer, backend developer, javascript, typescript, nodejs, tashkent developer",
   author: "ShahriyorZaripov",
-  url: "https://shahriyor-zaripov",
-  image: "/og-image.jpg", // You can add Open Graph image later
+  url: "https://shahriyorzaripov.uz/",
+  image: "/og-image.jpg",
 };
